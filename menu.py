@@ -1,22 +1,26 @@
 import pygame as game
 
 def draw_menu(screen):
-    width, height = screen.get_size()
+    width = screen.get_size()[0]
 
-    logoWidth = 600
-    logoHeight, logoX, logoY = 300, (width - logoWidth) // 2, 120
+    logo_width = 600
+    logo_height, logo_x, logo_y = 300, (width - logo_width) // 2, 120
 
+
+    #Define as dimensões do retângulo do logo
     logo = game.Rect(
-        logoX, 
-        logoY,
-        logoWidth, 
-        logoHeight
+        logo_x, 
+        logo_y,
+        logo_width, 
+        logo_height
         ) 
 
+    #Desenha o retângulo do logo
     game.draw.rect(
         screen, 
         (255, 255, 255),
-        (logo)
+        (logo),
+        border_radius=15
         )
 
     title = 'Snake Game'
@@ -25,29 +29,37 @@ def draw_menu(screen):
 
     title_caption = title_font.render(title, True, (0, 0, 0))
     title_rect = title_caption.get_rect(center=logo.center)
+
+    #Desenha o título na tela
     screen.blit(title_caption, title_rect)
 
     button_font = game.font.Font(None, 55)
 
-    buttonWidth = 250
-    buttonHeight, buttonX, buttonY  = 80, (width - buttonWidth) // 2, 600
+    button_width = 250
+    button_height, buttonX, buttonY  = 80, (width - button_width) // 2, 600
 
+    #Define as dimensões do botão de iniciar
     button = game.Rect(
         buttonX,
         buttonY,
-        buttonWidth,
-        buttonHeight
+        button_width,
+        button_height
     )
 
+    #Desenha o botão na tela
     game.draw.rect(
         screen,
         (255, 255, 255),
-        (button)
+        (button),
+        border_radius=15
     )
 
     text = 'Iniciar'
     caption = button_font.render(text, True, (0, 0, 0))
-    textRect = caption.get_rect(center=button.center)
-    screen.blit(caption, textRect)
+    text_rect = caption.get_rect(center=button.center)
 
+    #Desenha o texto do botão na tela
+    screen.blit(caption, text_rect)
+
+    #Retorna os botões para interação
     return button
