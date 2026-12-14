@@ -89,7 +89,7 @@ def move_snake(snake, direction, move_timer, fruit, move_delay):
 
     #Se sim, aumenta a velocidade da cobra
     else:
-        move_delay -= 0.006
+        move_delay -= 0.0055
 
     move_timer -= move_delay
 

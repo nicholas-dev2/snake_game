@@ -26,7 +26,7 @@ move_delay = 0.15
 score_counter = 0
 
 #Variáveis da cobra e da fruta
-snake_list = [(780, 600), (780, 660)]
+snake_list = [(780, 420), (780, 480)]
 fruit_asset = fruit.generate_fruit(window, snake_list)
 
 #Reinicialização do jogo
@@ -36,7 +36,7 @@ def restart_game():
     snake_list = [(780, 420), (780, 480)]
     direction = 'up'
     move_timer = 0
-    move_delay = 0.12
+    move_delay = 0.15
     fruit_asset = fruit.generate_fruit(window, snake_list)
     score_counter = 0
 
