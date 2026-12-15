@@ -14,6 +14,7 @@ game.init()
 width = 1500
 height = 780
 window = game.display.set_mode((width, height))
+game.display.set_caption("Snake Game")
 
 
 #Variáveis de controle
@@ -53,22 +54,22 @@ while run:
 
         #Eventos de mudança de direção
         if event.type == game.KEYDOWN:
-            if event.key == game.K_RIGHT:
+            if event.key == game.K_d:
                 if direction != 'left' and change_direction:
                     direction = 'right'
                     change_direction = False
 
-            if event.key == game.K_LEFT:
+            if event.key == game.K_a:
                 if direction != 'right' and change_direction:
                     direction = 'left'
                     change_direction = False
 
-            if event.key == game.K_UP:
+            if event.key == game.K_w:
                 if direction != 'down' and change_direction:
                     direction = 'up'
                     change_direction = False
 
-            if event.key == game.K_DOWN:
+            if event.key == game.K_s:
                 if direction != 'up' and change_direction:
                     direction = 'down'
                     change_direction = False
